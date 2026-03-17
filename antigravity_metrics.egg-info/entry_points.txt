@@ -1,0 +1,3 @@
+[console_scripts]
+antigravity-metrics = antigravity_metrics.server:main
+antigravity-monitor = antigravity_metrics.monitor:main

@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+antigravity_metrics/__init__.py
+antigravity_metrics/demo.py
+antigravity_metrics/models.py
+antigravity_metrics/monitor.py
+antigravity_metrics/server.py
+antigravity_metrics/storage.py
+antigravity_metrics/tracker.py
+antigravity_metrics.egg-info/PKG-INFO
+antigravity_metrics.egg-info/SOURCES.txt
+antigravity_metrics.egg-info/dependency_links.txt
+antigravity_metrics.egg-info/entry_points.txt
+antigravity_metrics.egg-info/requires.txt
+antigravity_metrics.egg-info/top_level.txt
