@@ -238,10 +238,13 @@ async def auto_demo_loop(app: web.Application):
     try:
         while _auto_demo_running:
             # Check if any real (non-demo) sessions exist
-            real_sessions = [s for s in sessions.values() if not s.session_id.startswith("demo-")]
+            real_sessions = [s for s in sessions.values() if not s.session_id.startswith("demo-") and s.ended_at is None]
             if real_sessions:
-                # Real sessions exist, pause demo
-                await asyncio.sleep(5)
+                if session_id in sessions and sessions[session_id].ended_at is None:
+                    sessions[session_id].ended_at = time.time()
+                    log.info("Auto-demo: session %s ended due to real activity", session_id)
+                    broadcast({"type": "session_end", "data": sessions[session_id].to_dict()})
+                await asyncio.sleep(10)
                 continue
 
             if call_num == 0:

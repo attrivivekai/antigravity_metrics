@@ -474,9 +474,9 @@ function handleMessage(msg) {
   switch (msg.type) {
     case 'init':
       if (msg.active_sessions && msg.active_sessions.length > 0) {
-        metrics = msg.active_sessions[0];
-        document.getElementById('sessionId').textContent = metrics.session_id;
-        updateDemoMode(metrics.session_id);
+        // Prioritize non-demo sessions
+        const realSession = msg.active_sessions.find(s => !s.session_id.startsWith('demo-'));
+        metrics = realSession || msg.active_sessions[0];
         updateUI();
       }
       break;
@@ -543,6 +543,9 @@ function addEvent(data) {
 // ─── Update UI ───────────────────────────────────────────────────────────────
 function updateUI() {
   if (!metrics) return;
+
+  document.getElementById('sessionId').textContent = metrics.session_id;
+  updateDemoMode(metrics.session_id);
 
   document.getElementById('totalInput').textContent = fmt(metrics.total_input_tokens || 0);
   document.getElementById('totalOutput').textContent = fmt(metrics.total_output_tokens || 0);
